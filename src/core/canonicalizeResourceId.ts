@@ -10,12 +10,9 @@ function extractArmIdFromPortalUrl(input: string): string {
   const raw = (input ?? "").trim();
   if (!raw) return "";
 
-  // If it's a portal URL, ARM path may be in the hash
-  // e.g. https://portal.azure.com/#resource/subscriptions/...
   const hashIdx = raw.indexOf("#");
   if (hashIdx !== -1) {
-    const hash = raw.slice(hashIdx + 1); // everything after '#'
-    // Find the start of an ARM ID inside the hash
+    const hash = raw.slice(hashIdx + 1);
     const m = hash.match(
       /(?:^|\/)(subscriptions\/[0-9a-f-]{36}\/resourceGroups\/[^\/]+\/providers\/.+)$/i,
     );
@@ -29,12 +26,10 @@ export function canonicalizeResourceId(
   input: string,
   opts: CanonicalOpts = { collapseMicrosoftWebSites: true },
 ): string {
-  // ✅ pull ARM id out of portal hash routes if needed
   const extracted = extractArmIdFromPortalUrl(input);
   const raw = (extracted ?? "").trim();
   if (!raw) return "";
 
-  // strip query/hash + trailing slashes (now safe because hash has been handled)
   const clean = raw.split(/[?#]/, 1)[0].replace(/\/+$/, "");
 
   const segs = clean.split("/").filter(Boolean);

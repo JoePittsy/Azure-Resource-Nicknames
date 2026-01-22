@@ -28,10 +28,9 @@ export const resourceTitleStrategy: Strategy = {
       ctx.renderNicknameChip({
         anchorEl: heading,
         resourceId: rid,
-        nickname, // can be empty => renderer will show "Add nickname"
-        editable: true, // title-only editing
+        nickname,
+        editable: true,
         onSaved: () => {
-          // Force a rerun signal (any tiny mutation works)
           heading.dataset.aznPing = String(Date.now());
         },
         saveNickname: ctx.saveNickname,

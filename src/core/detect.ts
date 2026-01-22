@@ -12,7 +12,7 @@ export function installChangeDetection(onChange: (reason: Reason) => void) {
   // URL hash navigation inside portal
   window.addEventListener("hashchange", () => onChange("hashchange"));
 
-  // Optional "interaction" triggers (cheap and helps catch non-DOM signals)
+  // "interaction" triggers (cheap and helps catch non-DOM signals)
   window.addEventListener("click", () => onChange("click"), true);
   window.addEventListener("keydown", () => onChange("keydown"), true);
 

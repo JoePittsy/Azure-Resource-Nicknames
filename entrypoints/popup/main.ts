@@ -15,9 +15,7 @@ async function setEnabledAllTabs(enabled: boolean) {
         type: "azn:setEnabled",
         enabled,
       })
-      .catch(() => {
-        // tab may not have content script (ignore)
-      });
+      .catch(() => {});
   }
 }
 
@@ -63,12 +61,10 @@ function groupBySubscription(rows: Row[]): Group[] {
     map.set(sub, list);
   }
 
-  // Sort within groups
   for (const [, list] of map) {
     list.sort((a, b) => a.resourceId.localeCompare(b.resourceId));
   }
 
-  // Sort groups
   return Array.from(map.entries())
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([subscriptionId, rows]) => ({ subscriptionId, rows }));
@@ -250,7 +246,6 @@ async function main() {
     });
 
     title.addEventListener("blur", () => {
-      // fire-and-forget to keep blur snappy
       void commitIfChanged();
     });
 

@@ -32,3 +32,27 @@ This project uses [WXT](https://wxt.dev) for cross-browser extension development
 pnpm install
 pnpm dev
 ```
+
+## Building (Firefox)
+
+Build the zip with:
+
+```bash
+pnpm i
+pnpm zip:firefox
+```
+
+Then unzip the built zip and add the following to the manifest.json:
+
+```json
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "@azure-resource-nicknames",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  }
+```
+
+Then re-zip

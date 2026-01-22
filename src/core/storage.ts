@@ -1,4 +1,4 @@
-import { storage } from "#imports"; // WXT auto-imports
+import { storage } from "#imports";
 import { canonicalizeResourceId } from "./canonicalizeResourceId";
 
 const STORAGE_KEY = "aznNicknames";

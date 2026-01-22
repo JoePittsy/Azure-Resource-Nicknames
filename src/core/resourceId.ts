@@ -15,10 +15,9 @@ export function getCurrentResourceId(): string | null {
 
   const after = hash.slice(idx + "/resource/".length);
 
-  // resourceId should start with "subscriptions/..."
   if (!after.toLowerCase().startsWith("subscriptions/")) return null;
 
-  // Cut off blade suffixes (heuristic)
+  // Cut off blade suffixes
   const stopTokens = [
     "/overview",
     "/browse",

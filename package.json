@@ -1,8 +1,8 @@
 {
-  "name": "wxt-starter",
-  "description": "manifest.json description",
+  "name": "azure-resource-nicknames",
+  "description": "A browser extension that allows users to assign and manage custom nicknames for their Azure resources in the Azure Portal.",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "wxt",

@@ -71,7 +71,6 @@ export function renderNicknameChip(opts: {
   saveNickname?: (resourceId: string, nickname: string) => Promise<void>;
 }) {
   if (!opts.editable && !(opts.nickname || "").trim()) {
-    // Not editable and no nickname: skip rendering
     return;
   }
 
@@ -79,7 +78,6 @@ export function renderNicknameChip(opts: {
 
   const { anchorEl } = opts;
 
-  // Avoid duplicates
   if (anchorEl.querySelector(":scope > .azn-chip")) return;
 
   const chip = document.createElement("span");
@@ -92,7 +90,6 @@ export function renderNicknameChip(opts: {
   const hasNickname = Boolean((opts.nickname || "").trim());
   label.textContent = hasNickname ? String(opts.nickname).trim() : "\u00A0";
 
-  // Only show the separator when a nickname exists
   if (!hasNickname) label.classList.add("azn-label--empty");
 
   const edit = document.createElement("span");
@@ -100,7 +97,6 @@ export function renderNicknameChip(opts: {
   edit.textContent = "✎";
   edit.title = hasNickname ? "Edit nickname" : "Add nickname";
 
-  // Only wire edit behavior if editable
   if (opts.editable) {
     edit.addEventListener("click", (e) => {
       e.preventDefault();
@@ -115,7 +111,6 @@ export function renderNicknameChip(opts: {
       );
     });
   } else {
-    // Not editable: hide the edit icon entirely
     edit.style.display = "none";
   }
 
@@ -149,7 +144,6 @@ function makeEditor(opts: {
   cancelBtn.className = "azn-btn";
   cancelBtn.textContent = "Cancel";
 
-  // Prevent portal navigation/selection interference only while editing
   wrap.addEventListener("click", (e) => {
     e.preventDefault();
     e.stopPropagation();
@@ -189,9 +183,7 @@ function makeEditor(opts: {
   wrap.appendChild(saveBtn);
   wrap.appendChild(cancelBtn);
 
-  // Focus ASAP
   setTimeout(() => input.focus(), 0);
 
-  // ✅ Do NOT append here — caller will place it (e.g., via replaceWith)
   return wrap;
 }

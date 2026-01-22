@@ -13,10 +13,8 @@ export default defineContentScript({
   main() {
     ensureGlobalStyles();
 
-    // Default: enabled (no persistence)
     document.documentElement.classList.remove("azn-disabled");
 
-    // Avoid double-registering (dev reload / multi-init)
     if (!(globalThis as any).__aznMsgListenerAdded) {
       (globalThis as any).__aznMsgListenerAdded = true;
 
@@ -27,7 +25,7 @@ export default defineContentScript({
             !msg.enabled,
           );
         }
-        return false; // explicit sync handler
+        return false;
       });
     }
 
@@ -40,10 +38,7 @@ export default defineContentScript({
     const ctx = createContext();
     const runner = createRunner({ strategies, ctx });
 
-    // Initial run
     runner.schedule("init");
-
-    // Re-run on SPA changes
     installChangeDetection((reason) => runner.schedule(reason));
 
     console.log("[azn] loaded");
