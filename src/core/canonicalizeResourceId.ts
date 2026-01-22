@@ -6,17 +6,37 @@ type CanonicalOpts = {
   collapseMicrosoftWebSites?: boolean;
 };
 
+function extractArmIdFromPortalUrl(input: string): string {
+  const raw = (input ?? "").trim();
+  if (!raw) return "";
+
+  // If it's a portal URL, ARM path may be in the hash
+  // e.g. https://portal.azure.com/#resource/subscriptions/...
+  const hashIdx = raw.indexOf("#");
+  if (hashIdx !== -1) {
+    const hash = raw.slice(hashIdx + 1); // everything after '#'
+    // Find the start of an ARM ID inside the hash
+    const m = hash.match(
+      /(?:^|\/)(subscriptions\/[0-9a-f-]{36}\/resourceGroups\/[^\/]+\/providers\/.+)$/i,
+    );
+    if (m?.[1]) return "/" + m[1];
+  }
+
+  return raw;
+}
+
 export function canonicalizeResourceId(
   input: string,
   opts: CanonicalOpts = { collapseMicrosoftWebSites: true },
 ): string {
-  const raw = (input ?? "").trim();
+  // ✅ pull ARM id out of portal hash routes if needed
+  const extracted = extractArmIdFromPortalUrl(input);
+  const raw = (extracted ?? "").trim();
   if (!raw) return "";
 
-  // strip query/hash + trailing slashes
+  // strip query/hash + trailing slashes (now safe because hash has been handled)
   const clean = raw.split(/[?#]/, 1)[0].replace(/\/+$/, "");
 
-  // quick path for non-ARM-ish strings
   const segs = clean.split("/").filter(Boolean);
   if (segs.length < 6) return clean.toLowerCase();
 
@@ -34,14 +54,11 @@ export function canonicalizeResourceId(
   const provider = (segs[5] ?? "").toLowerCase();
   const rest = segs.slice(6);
 
-  // Build type/name pairs; allow trailing odd segment(s) but don't "invent" a name.
   const pairs: Array<{ type: string; name: string }> = [];
-  let i = 0;
-  for (; i + 1 < rest.length; i += 2) {
+  for (let i = 0; i + 1 < rest.length; i += 2) {
     pairs.push({ type: rest[i].toLowerCase(), name: rest[i + 1] });
   }
 
-  // If requested, collapse Microsoft.Web site children to the parent site
   if (opts.collapseMicrosoftWebSites && provider === "microsoft.web") {
     const first = pairs[0];
     if (first?.type === "sites" && first?.name) {
@@ -54,7 +71,6 @@ export function canonicalizeResourceId(
     }
   }
 
-  // Otherwise canonicalize the parsed ARM id, preserving the valid pairs only
   const base =
     `/subscriptions/${sub.toLowerCase()}` +
     `/resourcegroups/${rg.toLowerCase()}` +

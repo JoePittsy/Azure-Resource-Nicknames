@@ -5,9 +5,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Default Popup Title</title>
     <meta name="manifest.type" content="browser_action" />
+    <style>
+      :root {
+        color-scheme: light dark;
+      }
+
+      body {
+        margin: 0;
+        width: 600px;
+        font-family:
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          Helvetica,
+          Arial,
+          sans-serif;
+      }
+    </style>
   </head>
   <body>
-    <div id="app"></div>
+    <div id="app">
+      <h2 id="loading" style="margin: 1rem">Loading...</h2>
+    </div>
     <script type="module" src="./main.ts"></script>
   </body>
 </html>
