@@ -1,0 +1,182 @@
+#app {
+  padding: 10px;
+  display: grid;
+  gap: 10px;
+}
+
+.hdr {
+  display: grid;
+  gap: 2px;
+}
+.title {
+  font-size: 14px;
+  font-weight: 650;
+}
+.subtitle {
+  font-size: 12px;
+  opacity: 0.75;
+}
+
+.search {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  background: transparent;
+  font-size: 12px;
+  box-sizing: border-box;
+}
+
+.list {
+  display: grid;
+  gap: 6px;
+}
+
+.rowCompact {
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  border-radius: 12px;
+  padding: 8px 10px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.rowMain {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.titleInput {
+  width: 100%;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 650;
+  padding: 2px 0;
+  box-sizing: border-box;
+}
+
+.titleInput::placeholder {
+  opacity: 0.5;
+  font-weight: 500;
+}
+
+.subtitleRow {
+  font-size: 11px;
+  opacity: 0.7;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rowActions {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.iconBtn {
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.iconBtn:hover {
+  background: rgba(255, 255, 255, 0.8);
+}
+.iconBtn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.iconDanger {
+  background-color: rgba(180, 0, 0, 0.35);
+}
+
+.empty {
+  font-size: 12px;
+  opacity: 0.75;
+  padding: 10px;
+}
+.group {
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.groupHdr {
+  list-style: none;
+  cursor: pointer;
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  user-select: none;
+}
+
+.groupHdr::-webkit-details-marker {
+  display: none;
+}
+
+.groupTitle {
+  font-size: 12px;
+  font-weight: 650;
+  opacity: 0.9;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.groupCount {
+  font-size: 11px;
+  opacity: 0.7;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.groupBody {
+  padding: 8px;
+  display: grid;
+  gap: 6px;
+}
+
+.groupBody .rowCompact {
+  border-radius: 10px;
+}
+
+.toggleBtn {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  background: rgba(0, 120, 212, 0.15);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.toggleBtn.off {
+  background: rgba(0, 0, 0, 0.08);
+  opacity: 0.8;
+}
+
+.toggleBtn:hover {
+  background: rgba(0, 120, 212, 0.25);
+}
+
+.toggleBtn.off:hover {
+  background: rgba(0, 0, 0, 0.12);
+}
